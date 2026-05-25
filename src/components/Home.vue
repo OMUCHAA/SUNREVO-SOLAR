@@ -31,7 +31,6 @@
         />
       </div>
     </div>
-
     <div class="bg-gray-200 mt-8">
       <div
         class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 w-[92%] md:w-[85%] lg:w-[75%] xl:w-[60%] mx-auto py-8"
@@ -49,7 +48,6 @@
           />
           <p class="text-orange-100 font-bold text-sm sm:text-base">Home Power</p>
         </div>
-
         <!-- Repeat same structure for others -->
         <div
           class="bg-blue-950 rounded flex flex-col items-center justify-center text-center py-4 hover:shadow-lg hover:shadow-black transition duration-300"
@@ -118,7 +116,6 @@
         </div>
       </div>
     </div>
-
     <!--Our Services-->
     <div class="bg-gray-100">
       <div class="relative">
@@ -131,7 +128,6 @@
           loading="lazy"
         />
         <div class="absolute inset-0 bg-black/65"></div>
-
         <div
           data-aos="slide-right"
           data-aos-duration="1200"
@@ -399,7 +395,6 @@
           </div>
         </div>
       </div>
-
       <!--Our Projects-->
       <div class="flex flex-col justify-center items-center my-10 w-full">
         <div class="bg-blue-950 lg:w-3/5 w-[90%]">
@@ -407,7 +402,6 @@
             Our Projects
           </h1>
         </div>
-
         <!--The projects-->
         <div
           data-aos="slide-up"
@@ -562,7 +556,6 @@
     </div>
   </section>
 </template>
-
 <script setup>
 import Contact from "./Contact.vue";
 import Hero from "./Hero.vue";
