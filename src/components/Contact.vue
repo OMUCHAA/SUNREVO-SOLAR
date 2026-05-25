@@ -19,12 +19,12 @@
       <span class="md:text-xl ml-12">MSA Rd. KENYA</span>
     </div>
   </div> -->
-
   <section class="bg-gray-50 py-20">
     <div class="max-w-7xl mx-auto px-6">
       <!-- Section Header -->
       <div class="text-center mb-14">
         <h2 class="text-4xl font-bold text-blue-950 mb-4">Get In Touch</h2>
+
         <p class="text-blue-800 max-w-xl mx-auto">
           Have a question or want to work with us? Fill in the form or reach us through
           the details below.
@@ -32,51 +32,79 @@
       </div>
 
       <!-- Content -->
-      <div class="">
-        <!-- Contact Info -->
-        <div class="space-y-6">
-          <!-- Card -->
-          <div class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md">
-            <div class="text-blue-600 text-2xl">
-              <i class="fa-solid fa-location-dot text-4xl text-orange-500"></i>
-            </div>
-            <div>
-              <h4 class="font-semibold text-lg">Address</h4>
-              <p class="text-blue-900">Serving Clients Across Kenya</p>
-            </div>
+      <div class="space-y-6">
+        <!-- Address -->
+        <div
+          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300"
+        >
+          <div class="text-2xl">
+            <i class="fa-solid fa-location-dot text-4xl text-orange-500"></i>
           </div>
 
-          <!-- Card -->
-          <div class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md">
-            <div class="text-blue-900 text-2xl">
-              <i class="fa-solid fa-phone-volume text-4xl text-orange-500"></i>
-            </div>
-            <div>
-              <h4 class="font-semibold text-lg text-blue-950">Phone</h4>
-              <p class="text-blue-900">+254 780818238</p>
-            </div>
+          <div>
+            <h4 class="font-semibold text-lg text-blue-950">Address</h4>
+
+            <p class="text-blue-900">Serving Clients Across Kenya</p>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <a
+          href="tel:+254780818238"
+          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
+        >
+          <div class="text-2xl">
+            <i class="fa-solid fa-phone-volume text-4xl text-orange-500"></i>
           </div>
 
-          <!-- Card -->
-          <div class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md">
-            <div class="text-blue-900 text-2xl">
-              <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
-            </div>
-            <div>
-              <h4 class="font-semibold text-lg text-blue-950">Email</h4>
-              <p class="text-blue-900">info@sunrevo.co.ke</p>
-            </div>
+          <div>
+            <h4 class="font-semibold text-lg text-blue-950">Phone</h4>
+
+            <p class="text-blue-900">+254 780 818 238</p>
+          </div>
+        </a>
+
+        <!-- Email -->
+        <a
+          href="mailto:info@sunrevo.co.ke"
+          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
+        >
+          <div class="text-2xl">
+            <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
           </div>
 
-          <!-- Card -->
-          <div class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md">
-            <div class="text-2xl">
-              <i class="fa-solid fa-alarm-clock text-4xl text-orange-500"></i>
-            </div>
-            <div>
-              <h4 class="font-semibold text-lg text-blue-950">Working Hours</h4>
-              <p class="text-blue-900">24hrs, 7days a week</p>
-            </div>
+          <div>
+            <h4 class="font-semibold text-lg text-blue-950">Email</h4>
+
+            <p class="text-blue-900">info@sunrevo.co.ke</p>
+          </div>
+        </a>
+        <a
+          href="mailto:ali@sunrevo.co.ke"
+          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
+        >
+          <div class="text-2xl">
+            <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-lg text-blue-950">Email</h4>
+            <p class="text-blue-900">ali@sunrevo.co.ke</p>
+          </div>
+        </a>
+
+        <!-- Working Hours -->
+        <div
+          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300"
+        >
+          <div class="text-2xl">
+            <i class="fa-solid fa-clock text-4xl text-orange-500"></i>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-lg text-blue-950">Working Hours</h4>
+
+            <p class="text-blue-900">24hrs, 7 days a week</p>
           </div>
         </div>
       </div>
