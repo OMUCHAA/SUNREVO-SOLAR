@@ -47,7 +47,7 @@
           aria-label="SunRevo Power Systems home"
         >
           <img
-            :src="SITE.logo"
+            :src="asset(SITE.logo)"
             alt="SunRevo Power Systems"
             width="140"
             height="56"
@@ -130,7 +130,7 @@
               @click="closeMenu"
             >
               <img
-                :src="SITE.logo"
+                :src="asset(SITE.logo)"
                 alt="SunRevo Power Systems"
                 width="140"
                 height="56"
@@ -215,7 +215,7 @@
 <script setup>
 import { nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
-import { NAV, SITE } from "../data/site";
+import { asset, NAV, SITE } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 
 const route = useRoute();

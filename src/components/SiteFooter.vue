@@ -10,7 +10,7 @@
           aria-label="SunRevo Power Systems home"
         >
           <img
-            :src="SITE.logo"
+            :src="asset(SITE.logoLight)"
             alt="SunRevo Power Systems"
             width="160"
             height="64"
@@ -150,7 +150,7 @@
 </template>
 
 <script setup>
-import { SITE, SERVICES } from "../data/site";
+import { asset, SITE, SERVICES } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 
 const currentYear = new Date().getFullYear();

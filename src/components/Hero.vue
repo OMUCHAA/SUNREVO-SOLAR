@@ -4,7 +4,17 @@
     aria-labelledby="hero-title"
   >
     <picture>
+      <source
+        type="image/avif"
+        media="(max-width: 767px)"
+        :srcset="heroMobileAvif"
+      />
       <source media="(max-width: 767px)" :srcset="heroMobile" />
+      <source
+        type="image/avif"
+        :srcset="`${hero960Avif} 960w, ${hero1440Avif} 1440w, ${hero1920Avif} 1920w`"
+        sizes="100vw"
+      />
       <img
         :src="hero1920"
         :srcset="`${hero960} 960w, ${hero1440} 1440w, ${hero1920} 1920w`"
@@ -73,12 +83,17 @@
 </template>
 
 <script setup>
-import { SITE } from "../data/site";
+import { asset, SITE } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 import TrustStrip from "./TrustStrip.vue";
 
-const hero960 = "/images/opt/hero-960.webp";
-const hero1440 = "/images/opt/hero-1440.webp";
-const hero1920 = "/images/opt/hero-1920.webp";
-const heroMobile = "/images/opt/hero-mobile.webp";
+const hero960 = asset("/images/opt/hero-960.webp");
+const hero1440 = asset("/images/opt/hero-1440.webp");
+const hero1920 = asset("/images/opt/hero-1920.webp");
+const heroMobile = asset("/images/opt/hero-mobile.webp");
+
+const hero960Avif = asset("/images/opt/hero-960.avif");
+const hero1440Avif = asset("/images/opt/hero-1440.avif");
+const hero1920Avif = asset("/images/opt/hero-1920.avif");
+const heroMobileAvif = asset("/images/opt/hero-mobile.avif");
 </script>

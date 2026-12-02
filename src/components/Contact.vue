@@ -1,115 +1,109 @@
 <template>
-  <!-- <div
-    class="min-h-[55vh] mt-16 sm:mb-0 border rounded-lg shadow-lg flex flex-col items-center py-10 px-5 text-blue-950 shadow-cyan-600 bg-gradient-to-r from-white/20 via-blue-200/40 to-blue-950/40 backdrop-blur-md"
-  >
-    <h2 class="text-3xl font-bold mb-6 text-blue-950">Contact Us</h2>
-    <p class="mb-6 sm:text-lg text-center">
-      Reach Out to us for any questions, assistance or clarification.
-    </p>
-    <div class="mr-24">
-      <i class="fa-solid fa-phone-volume text-4xl text-orange-500"></i>
-      <span class="md:text-xl ml-8">+2547 80818238</span><br /><br />
-    </div>
-    <div class="mr-20">
-      <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
-      <span class="md:text-xl ml-6">Info@sunrevo.co.ke</span><br /><br />
-    </div>
-    <div class="mr-20">
-      <i class="fa-solid fa-location-dot text-4xl text-orange-500"></i>
-      <span class="md:text-xl ml-12">MSA Rd. KENYA</span>
-    </div>
-  </div> -->
-  <section class="bg-gray-50 py-20">
-    <div class="max-w-7xl mx-auto px-6">
-      <!-- Section Header -->
-      <div class="text-center mb-14">
-        <h2 class="text-4xl font-bold text-blue-950 mb-4">Get In Touch</h2>
+  <PageHero
+    eyebrow="Contact SunRevo"
+    title="Let's plan your solar project."
+    description="Call, email or send a WhatsApp message. If you already have a few details, the quote form below is the fastest way to start."
+    image="/images/opt/page-contact.webp"
+    image-alt="Solar panels on a home with a green landscape in the background"
+    :breadcrumbs="ROUTES['/contact'].breadcrumb"
+  />
 
-        <p class="text-blue-800 max-w-xl mx-auto">
-          Have a question or want to work with us? Fill in the form or reach us through
-          the details below.
-        </p>
+  <ContactSection />
+
+  <!-- Helpful preparation -->
+  <section class="section bg-white" aria-labelledby="prepare-heading">
+    <div class="container-x">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Before you call"
+          title="A few details help us respond well."
+          description="You do not need everything ready to start a conversation. If you have any of these, it helps us understand your project faster."
+          align="center"
+          heading-id="prepare-heading"
+        />
       </div>
 
-      <!-- Content -->
-      <div class="space-y-6">
-        <!-- Address -->
-        <div
-          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300"
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article
+          v-for="(item, index) in preparation"
+          :key="item.title"
+          v-reveal="index * 60"
+          class="rounded-2xl border border-ink-100 bg-sand-50 p-6"
         >
-          <div class="text-2xl">
-            <i class="fa-solid fa-location-dot text-4xl text-orange-500"></i>
-          </div>
+          <span
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-solar-700 shadow-sm"
+            aria-hidden="true"
+          >
+            <AppIcon :name="item.icon" :size="21" />
+          </span>
+          <h3 class="mt-5 text-lg font-semibold text-ink-950">{{ item.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+            {{ item.description }}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <div>
-            <h4 class="font-semibold text-lg text-blue-950">Address</h4>
+  <!-- Short FAQ -->
+  <section class="section bg-sand-50" aria-labelledby="contact-faq-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Quick answers"
+          title="Common questions about getting in touch."
+          description="A few practical answers before you send your enquiry."
+          heading-id="contact-faq-heading"
+        />
 
-            <p class="text-blue-900">Serving Clients Across Kenya</p>
-          </div>
+        <div class="mt-7 space-y-3 text-sm text-ink-600">
+          <p class="flex items-start gap-3">
+            <AppIcon name="clock" :size="18" class="mt-0.5 shrink-0 text-solar-700" />
+            We aim to respond to enquiries within 24 hours.
+          </p>
+          <p class="flex items-start gap-3">
+            <AppIcon name="map" :size="18" class="mt-0.5 shrink-0 text-solar-700" />
+            We are based in Mombasa and work with clients across Kenya.
+          </p>
         </div>
+      </div>
 
-        <!-- Phone -->
-        <a
-          href="tel:+254780818238"
-          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
-        >
-          <div class="text-2xl">
-            <i class="fa-solid fa-phone-volume text-4xl text-orange-500"></i>
-          </div>
-
-          <div>
-            <h4 class="font-semibold text-lg text-blue-950">Phone</h4>
-
-            <p class="text-blue-900">+254 780 818 238</p>
-          </div>
-        </a>
-
-        <!-- Email -->
-        <a
-          href="mailto:info@sunrevo.co.ke"
-          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
-        >
-          <div class="text-2xl">
-            <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
-          </div>
-
-          <div>
-            <h4 class="font-semibold text-lg text-blue-950">Email</h4>
-
-            <p class="text-blue-900">info@sunrevo.co.ke</p>
-          </div>
-        </a>
-        <a
-          href="mailto:ali@sunrevo.co.ke"
-          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 cursor-pointer"
-        >
-          <div class="text-2xl">
-            <i class="fa-solid fa-envelope text-4xl text-orange-500"></i>
-          </div>
-
-          <div>
-            <h4 class="font-semibold text-lg text-blue-950">Email</h4>
-            <p class="text-blue-900">ali@sunrevo.co.ke</p>
-          </div>
-        </a>
-
-        <!-- Working Hours -->
-        <div
-          class="flex items-start gap-4 bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition duration-300"
-        >
-          <div class="text-2xl">
-            <i class="fa-solid fa-clock text-4xl text-orange-500"></i>
-          </div>
-
-          <div>
-            <h4 class="font-semibold text-lg text-blue-950">Working Hours</h4>
-
-            <p class="text-blue-900">24hrs, 7 days a week</p>
-          </div>
-        </div>
+      <div v-reveal="80">
+        <FaqList :items="FAQS.slice(2, 6)" />
       </div>
     </div>
   </section>
 </template>
 
-<script></script>
+<script setup>
+import { FAQS, ROUTES } from "../data/site";
+import { useSeo } from "../composables/useSeo";
+import PageHero from "./PageHero.vue";
+import ContactSection from "./ContactSection.vue";
+import SectionHeading from "./SectionHeading.vue";
+import FaqList from "./FaqList.vue";
+import AppIcon from "./AppIcon.vue";
+
+useSeo("/contact");
+
+const preparation = [
+  {
+    title: "Your latest electricity bill",
+    description:
+      "A recent bill helps us understand your consumption and the tariff you are on.",
+    icon: "file",
+  },
+  {
+    title: "A sense of your roof or site",
+    description:
+      "Roof type, available space and shading all affect the system design.",
+    icon: "home",
+  },
+  {
+    title: "Your priorities",
+    description:
+      "Lower bills, backup power, off-grid operation or a specific load — tell us what matters most.",
+    icon: "gauge",
+  },
+];
+</script>

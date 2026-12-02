@@ -14,7 +14,7 @@
       <div v-reveal class="relative order-2 lg:order-1">
         <div class="overflow-hidden rounded-2xl bg-ink-100">
           <img
-            src="/images/opt/about-story.webp"
+            :src="asset('/images/opt/about-story.webp')"
             alt="Rooftop solar array installed on a home"
             width="1000"
             height="750"
@@ -199,7 +199,7 @@
 </template>
 
 <script setup>
-import { ROUTES, SITE } from "../data/site";
+import { asset, ROUTES, SITE } from "../data/site";
 import { useSeo } from "../composables/useSeo";
 import PageHero from "./PageHero.vue";
 import SectionHeading from "./SectionHeading.vue";

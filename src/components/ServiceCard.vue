@@ -4,7 +4,7 @@
   >
     <div class="relative aspect-[8/5] overflow-hidden bg-ink-100">
       <img
-        :src="service.image"
+        :src="asset(service.image)"
         :alt="service.alt"
         width="800"
         height="500"
@@ -43,6 +43,7 @@
 </template>
 
 <script setup>
+import { asset } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 
 defineProps({

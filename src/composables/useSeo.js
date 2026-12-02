@@ -28,6 +28,16 @@ function upsertLink(rel, href) {
   element.setAttribute("href", href);
 }
 
+export function useNoindex(title = "Page Not Found | SunRevo Solar") {
+  if (typeof document === "undefined") return;
+
+  watchEffect(() => {
+    document.title = title;
+    upsertMeta("name", "robots", "noindex, follow");
+    document.head.querySelector('link[rel="canonical"]')?.remove();
+  });
+}
+
 export function useSeo(path = "/") {
   if (typeof document === "undefined") return;
 

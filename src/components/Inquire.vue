@@ -1,64 +1,147 @@
 <template>
-  <div
-    class="min-h-[55vh] sm:mb-0 border rounded-lg shadow-lg flex flex-col items-center py-10 px-5 text-blue-950 shadow-cyan-600 bg-gradient-to-r from-white/20 via-blue-200/40 to-blue-950/40 backdrop-blur-md"
-  >
-    <h2
-      data-aos="slide-up"
-      data-aos-duration="600"
-      class="text-3xl font-bold mb-6 text-blue-950"
-    >
-      Inquire Now
-    </h2>
-    <p class="mb-6 text-lg text-center font-serif font-semibold">
-      Reach Out to us for any questions, assistance or clarification.
-    </p>
-    <div class="mr-[90px]">
-      <i class="fa-solid fa-phone-volume text-4xl text-blue-900"></i>
-      <span class="text-xl ml-8">+2547 80818238</span><br /><br />
-    </div>
-    <div class="mr-20">
-      <i class="fa-solid fa-envelope text-4xl text-blue-900"></i>
-      <span class="text-xl ml-4">info@sunrevo.co.ke</span><br /><br />
-    </div>
-    <div class="mr-20 mb-3">
-      <i class="fa-solid fa-location-dot text-4xl text-blue-900"></i>
-      <span class="text-xl ml-8">MSA Rd. NAIROBI</span>
-    </div>
-    <div class="border border-blue-900 md:w-[40%] w-[90%] p-6 rounded-2xl">
-      <h1 class="font-mono font-semibold mb-2 text-blue-700">REQUEST AN INQUIRY</h1>
-      <h1 class="text-2xl font-semibold mb-4">Tell us about the project you envision.</h1>
-      <p class="mb-4">
-        Drop details of your energy need and we will pair you with an engineer estimator
-        who can deliver a personalized concept.
-      </p>
-      <div class="grid md:grid-cols-2 grid-cols-1 gap-3">
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="rounded-2xl p-2 border border-blue-950"
-        >
-          <h1 class="font-mono font-semibold">RESPONSE TIME</h1>
-          <h1 class="text-xl font-semibold text-blue-700">24h</h1>
+  <PageHero
+    eyebrow="Request a quote"
+    title="Tell us about your solar project."
+    description="Share a few details about your property and energy needs. We will review your enquiry and get back to you within 24 hours."
+    image="/images/opt/page-inquire.webp"
+    image-alt="Ground-mounted solar panels"
+    :breadcrumbs="ROUTES['/inquire'].breadcrumb"
+  />
+
+  <section class="section bg-sand-50" aria-labelledby="inquire-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Start here"
+          title="A useful first conversation starts with a few details."
+          description="You do not need a finished specification. Tell us what you know and we will help clarify the rest."
+          heading-id="inquire-heading"
+        />
+
+        <div class="mt-8 rounded-xl border border-ink-100 bg-white p-5">
+          <h3 class="text-sm font-bold uppercase tracking-[0.16em] text-ink-950">
+            What happens next
+          </h3>
+          <ol class="mt-4 space-y-4">
+            <li
+              v-for="(step, index) in nextSteps"
+              :key="step.title"
+              class="flex gap-3"
+            >
+              <span
+                class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-950 text-xs font-bold text-solar-300"
+                aria-hidden="true"
+              >
+                {{ index + 1 }}
+              </span>
+              <span>
+                <span class="block text-sm font-semibold text-ink-950">
+                  {{ step.title }}
+                </span>
+                <span class="mt-0.5 block text-sm leading-relaxed text-ink-600">
+                  {{ step.description }}
+                </span>
+              </span>
+            </li>
+          </ol>
         </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="rounded-2xl p-2 border border-blue-950"
-        >
-          <h1 class="font-mono font-semibold">EXPERIENCED CREW</h1>
-          <h1 class="text-xl font-semibold text-blue-700">25+</h1>
+
+        <div class="mt-6 space-y-3">
+          <a
+            :href="SITE.phoneHref"
+            class="flex items-center gap-3 rounded-lg border border-ink-100 bg-white px-4 py-3 text-sm font-semibold text-ink-950 transition hover:border-solar-300"
+          >
+            <AppIcon name="phone" :size="18" class="text-solar-700" />
+            {{ SITE.phoneDisplay }}
+          </a>
+          <a
+            :href="`mailto:${SITE.email}`"
+            class="flex items-center gap-3 rounded-lg border border-ink-100 bg-white px-4 py-3 text-sm font-semibold text-ink-950 transition hover:border-solar-300"
+          >
+            <AppIcon name="mail" :size="18" class="text-solar-700" />
+            {{ SITE.email }}
+          </a>
+          <a
+            :href="whatsappLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-3 rounded-lg border border-ink-100 bg-white px-4 py-3 text-sm font-semibold text-ink-950 transition hover:border-solar-300"
+          >
+            <AppIcon name="whatsapp" :size="18" class="text-solar-700" />
+            Chat on WhatsApp
+          </a>
         </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="rounded-2xl p-2 border border-blue-950"
-        >
-          <h1 class="font-mono font-semibold">COVERAGE</h1>
-          <h1 class="text-xl font-semibold text-blue-700">Kenya-wide</h1>
+
+        <p class="mt-6 flex items-center gap-2 text-sm font-semibold text-ink-700">
+          <AppIcon name="clock" :size="17" class="text-solar-700" />
+          {{ SITE.hours }} · Response within 24 hours
+        </p>
+      </div>
+
+      <div v-reveal="80" class="card p-6 sm:p-8">
+        <div class="mb-6">
+          <h2 class="text-xl font-semibold text-ink-950">Solar quote request</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+            Fields marked <span class="font-semibold text-solar-700">*</span> are
+            required. Send your request through WhatsApp or email.
+          </p>
         </div>
+
+        <QuoteForm />
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="section bg-white" aria-labelledby="inquire-faq-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Before you send"
+          title="Questions that often come up."
+          description="If your question is not answered here, include it in the form or contact us directly."
+          heading-id="inquire-faq-heading"
+        />
+
+        <RouterLink to="/contact" class="link-arrow mt-6">
+          Contact us directly
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+
+      <div v-reveal="80">
+        <FaqList :items="FAQS.slice(0, 5)" />
+      </div>
+    </div>
+  </section>
 </template>
 
-<script setup></script>
+<script setup>
+import { FAQS, ROUTES, SITE } from "../data/site";
+import { useSeo } from "../composables/useSeo";
+import PageHero from "./PageHero.vue";
+import SectionHeading from "./SectionHeading.vue";
+import QuoteForm from "./QuoteForm.vue";
+import FaqList from "./FaqList.vue";
+import AppIcon from "./AppIcon.vue";
+
+useSeo("/inquire");
+
+const nextSteps = [
+  {
+    title: "We review your enquiry",
+    description: "Our team looks at your requirements and location.",
+  },
+  {
+    title: "We clarify the details",
+    description: "We contact you to understand the site and energy needs.",
+  },
+  {
+    title: "You receive a proposal",
+    description: "We recommend a system and share a clear quote.",
+  },
+];
+
+const whatsappLink = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+  "Hello SunRevo, I would like to request a solar quote.",
+)}`;
+</script>

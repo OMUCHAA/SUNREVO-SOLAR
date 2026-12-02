@@ -4,7 +4,7 @@
     :aria-labelledby="headingId"
   >
     <img
-      :src="image"
+      :src="asset(image)"
       alt=""
       width="1600"
       height="700"
@@ -102,7 +102,7 @@
 </template>
 
 <script setup>
-import { SITE } from "../data/site";
+import { asset, SITE } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 
 defineProps({

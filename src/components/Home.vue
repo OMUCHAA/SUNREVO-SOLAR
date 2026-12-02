@@ -47,7 +47,7 @@
       <div v-reveal="80" class="relative pb-12">
         <div class="overflow-hidden rounded-2xl bg-ink-100">
           <img
-            src="/images/opt/about-story.webp"
+            :src="asset('/images/opt/about-story.webp')"
             alt="Solar panels installed on a pitched roof"
             width="1000"
             height="750"
@@ -267,7 +267,7 @@
         />
         <div class="relative overflow-hidden rounded-2xl bg-ink-100">
           <img
-            src="/images/opt/sustainability.webp"
+            :src="asset('/images/opt/sustainability.webp')"
             alt="Solar panels covering the roof of a home under a blue sky"
             width="1000"
             height="750"
@@ -346,7 +346,7 @@
 </template>
 
 <script setup>
-import { FAQS, INDUSTRIES, PROJECTS, SERVICES, SITE } from "../data/site";
+import { asset, FAQS, INDUSTRIES, PROJECTS, SERVICES, SITE } from "../data/site";
 import { useSeo } from "../composables/useSeo";
 import Hero from "./Hero.vue";
 import SectionHeading from "./SectionHeading.vue";

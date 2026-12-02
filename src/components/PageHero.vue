@@ -4,10 +4,10 @@
     :aria-labelledby="headingId"
   >
     <img
-      :src="image"
+      :src="imageSrc"
       :alt="imageAlt"
-      width="1600"
-      height="700"
+      width="1280"
+      height="560"
       class="absolute inset-0 h-full w-full object-cover object-center"
       :loading="priority ? 'eager' : 'lazy'"
       :fetchpriority="priority ? 'high' : undefined"
@@ -80,7 +80,10 @@
 </template>
 
 <script setup>
-defineProps({
+import { computed } from "vue";
+import { asset } from "../data/site";
+
+const props = defineProps({
   eyebrow: { type: String, default: "" },
   title: { type: String, required: true },
   description: { type: String, default: "" },
@@ -90,4 +93,6 @@ defineProps({
   priority: { type: Boolean, default: true },
   headingId: { type: String, default: "page-title" },
 });
+
+const imageSrc = computed(() => asset(props.image));
 </script>

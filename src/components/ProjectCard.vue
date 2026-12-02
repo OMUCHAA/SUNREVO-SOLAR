@@ -3,7 +3,7 @@
     class="group relative overflow-hidden rounded-2xl bg-ink-950 shadow-soft"
   >
     <img
-      :src="project.image"
+      :src="asset(project.image)"
       :alt="project.alt"
       width="800"
       height="600"
@@ -28,6 +28,8 @@
 </template>
 
 <script setup>
+import { asset } from "../data/site";
+
 defineProps({
   project: { type: Object, required: true },
 });

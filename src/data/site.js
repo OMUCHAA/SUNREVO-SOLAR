@@ -1,3 +1,8 @@
+const baseUrl = import.meta.env?.BASE_URL || "/";
+
+export const asset = (path) =>
+  `${baseUrl.replace(/\/$/, "")}/${String(path).replace(/^\//, "")}`;
+
 export const SITE = {
   name: "SunRevo Solar",
   legalName: "SunRevo Power Systems",
@@ -14,6 +19,7 @@ export const SITE = {
   description:
     "SunRevo Power Systems designs, installs and supports solar energy systems for homes, businesses and industries across Kenya.",
   logo: "/images/opt/logo-sunrevo.webp",
+  logoLight: "/images/opt/logo-sunrevo-light.webp",
   logoSquare: "/images/opt/logo-square.png",
   ogImage: "/images/og/og-home.jpg",
 };
