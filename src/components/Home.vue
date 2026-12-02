@@ -1,562 +1,384 @@
 <template>
   <Hero />
-  <section>
-    <div class="mt-12 grid lg:grid-cols-2 w-[89%] lg:w-3/4 mr-auto ml-auto gap-7">
-      <div class="flex flex-col justify-between">
-        <h1
-          class="font-serif font-semibold text-xl md:text-2xl lg:text-3xl text-blue-900 mb-5"
-        >
-          Transforming the Future of Energy with Solar Technology
-        </h1>
-        <h1 class="font-mono text-2xl mb-1 text-blue-900">About Sunrevo Solar Power</h1>
-        <p class="mb-1 text-blue-900">
-          SunRevo Power started as a solar lighting company driven by a mission to make
-          clean and sustainable energy accessible to everyone. Over time, we have expanded
-          into one of <strong>the most trusted</strong> solar providers in Mombasa and
-          across Kenya—known for our affordability, technical expertise, and strong
-          commitment to environmental conservation. Today, SunRevo Power focuses on
-          supplying and installing high-quality, reliable, and eco-friendly solar energy
-          systems. By combining modern technology with practical experience, we deliver
-          solutions that lower energy costs while supporting a greener future.
+
+  <!-- Company introduction -->
+  <section class="section bg-white" aria-labelledby="intro-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Who we are"
+          title="Solar power, delivered with engineering discipline."
+          description="SunRevo Power Systems started as a solar lighting company with a simple goal: make clean energy accessible. Today we design, supply and install solar systems for homes, businesses and institutions across Kenya."
+          heading-id="intro-heading"
+        />
+
+        <p class="mt-4 max-w-xl text-sm leading-relaxed text-ink-600 sm:text-base">
+          Our work combines practical engineering, quality components and
+          long-term support — so every system is built to perform, not just to
+          sell. We are based in Mombasa and deliver projects nationwide.
         </p>
-      </div>
-      <div class="flex flex-col justify-between my-auto">
-        <img
-          alt="Solar powered home in Kenya"
-          width="600"
-          height="400"
-          loading="lazy"
-          src="/images/home1.webp"
-          class="rounded-2xl"
-        />
-      </div>
-    </div>
-    <div class="bg-gray-200 mt-8">
-      <div
-        class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 w-[92%] md:w-[85%] lg:w-[75%] xl:w-[60%] mx-auto py-8"
-      >
-        <div
-          class="bg-blue-950 rounded flex flex-col items-center justify-center text-center py-4 hover:shadow-lg hover:shadow-black transition duration-300"
-        >
-          <img
-            src="/images/customizable11.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 object-contain rounded-full border-2 border-blue-300 p-2 mb-3"
-          />
-          <p class="text-orange-100 font-bold text-sm sm:text-base">Home Power</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-ink-700">
+          <span class="inline-flex items-center gap-2">
+            <AppIcon name="pin" :size="17" class="text-solar-700" />
+            Mombasa, Kenya
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <AppIcon name="map" :size="17" class="text-solar-700" />
+            Kenya-wide delivery
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <AppIcon name="building" :size="17" class="text-solar-700" />
+            A {{ SITE.parent }} company
+          </span>
         </div>
-        <!-- Repeat same structure for others -->
-        <div
-          class="bg-blue-950 rounded flex flex-col items-center justify-center text-center py-4 hover:shadow-lg hover:shadow-black transition duration-300"
-        >
-          <img
-            src="/images/customizable22.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 rounded-full p-2 border-blue-300 border-2"
-          />
-          <p class="text-orange-100 text-center font-bold">MicroGrid Solar</p>
-        </div>
-        <div
-          class="bg-blue-950 rounded grid items-center justify-center py-4 hover:shadow-black hover:shadow-lg cursor-pointer transition duration-200"
-        >
-          <img
-            src="/images/customizable33.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 rounded-full p-2 border-blue-300 border-2"
-          />
-          <p class="text-orange-100 text-center font-bold">Water Pump</p>
-        </div>
-        <div
-          class="bg-blue-950 rounded grid items-center justify-center py-4 hover:shadow-black hover:shadow-lg cursor-pointer transition duration-200"
-        >
-          <img
-            src="/images/customizable44.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 rounded-full p-2 border-blue-300 border-2"
-          />
-          <p class="text-orange-100 text-center font-bold">Power Backup</p>
-        </div>
-        <div
-          class="bg-blue-950 rounded grid items-center justify-center p-4 hover:shadow-black hover:shadow-lg cursor-pointer transition duration-200"
-        >
-          <img
-            src="/images/customizable555.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 rounded-full p-2 border-blue-300 border-2"
-          />
-          <p class="text-orange-100 text-center font-bold">Lighting Solar</p>
-        </div>
-        <div
-          class="bg-blue-950 rounded grid items-center justify-center py-4 hover:shadow-black hover:shadow-lg cursor-pointer transition duration-200"
-        >
-          <img
-            src="/images/customizable66.svg"
-            alt="Home solar power"
-            width="80"
-            height="80"
-            loading="lazy"
-            class="w-24 h-24 border-2 rounded-full p-2 border-blue-300"
-          />
-          <p class="text-orange-100 text-center font-bold">Water Heater</p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <RouterLink to="/about" class="btn btn-dark">
+            About SunRevo
+            <AppIcon name="arrow-right" :size="16" />
+          </RouterLink>
+          <RouterLink to="/projects" class="btn btn-outline">
+            View our projects
+          </RouterLink>
         </div>
       </div>
-    </div>
-    <!--Our Services-->
-    <div class="bg-gray-100">
-      <div class="relative">
-        <img
-          src="/images/home4.webp"
-          alt="Solar services in Kenya"
-          class="absolute inset-0 w-full h-full object-cover"
-          width="1920"
-          height="600"
-          loading="lazy"
-        />
-        <div class="absolute inset-0 bg-black/65"></div>
+
+      <div v-reveal="80" class="relative pb-12">
+        <div class="overflow-hidden rounded-2xl bg-ink-100">
+          <img
+            src="/images/opt/about-story.webp"
+            alt="Solar panels installed on a pitched roof"
+            width="1000"
+            height="750"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+
         <div
-          data-aos="slide-right"
-          data-aos-duration="1200"
-          class="relative z-10 flex items-center justify-center min-h-[50vh]"
+          class="absolute inset-x-4 bottom-0 rounded-xl border border-ink-100 bg-white p-5 shadow-lift sm:left-6 sm:right-auto sm:w-80"
         >
-          <h1 class="text-orange-200 text-4xl md:text-7xl font-serif">Our Services</h1>
+          <p class="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-solar-700">
+            End-to-end delivery
+          </p>
+          <ul class="mt-3 grid gap-2 text-sm font-semibold text-ink-800">
+            <li class="flex items-center gap-2">
+              <AppIcon name="check-circle" :size="17" class="text-solar-700" />
+              System design &amp; sizing
+            </li>
+            <li class="flex items-center gap-2">
+              <AppIcon name="check-circle" :size="17" class="text-solar-700" />
+              Professional installation
+            </li>
+            <li class="flex items-center gap-2">
+              <AppIcon name="check-circle" :size="17" class="text-solar-700" />
+              Maintenance &amp; support
+            </li>
+          </ul>
         </div>
       </div>
-      <!--Services Grid-->
-      <div
-        class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-3 mx-auto lg:w-4/5 w-[90%] -mt-14"
-      >
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/installation.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">Solar System Installation</p>
-          <p class="text-white">
-            Complete installation of solar panels, inverters, batteries, charge
-            controllers, and other system components for homes, businesses, and
-            industries.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/installation2.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">
-            Solar System Design and Consultation
-          </p>
-          <p class="text-white">
-            Assessing customer energy needs and designing customized solar solutions,
-            including site surveys, load assessment, and professional recommendations.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/repair.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">
-            Solar Maintenance and Repair
-          </p>
-          <p class="text-white">
-            Routine system checkups, cleaning, troubleshooting, and repair of faulty
-            panels, inverters, batteries, and wiring to ensure peak performance.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/energyaudit.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">
-            Energy Audits and Efficiency Optimization
-          </p>
-          <p class="text-white">
-            Evaluating energy usage and providing solutions to reduce electricity costs
-            through solar integration and energy-efficient technologies.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/last.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">Solar Equipment Sales</p>
-          <p class="text-white">
-            Selling high-quality solar products such as panels, batteries, inverters,
-            solar lights, charge controllers, water pumps, and solar accessories.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="flex flex-col justify-between bg-blue-950 z-30 rounded-2xl text-center p-3"
-        >
-          <img
-            alt="Solar system installation"
-            width="400"
-            height="250"
-            loading="lazy"
-            src="/images/installation1.webp"
-            class="rounded-t-2xl w-full"
-          />
-          <p class="text-orange-300 font-bold text-lg font">
-            Solar Backup and Hybrid Systems
-          </p>
-          <p class="text-white">
-            Installation of backup power solutions, hybrid systems, and solar battery
-            storage for reliable power during blackouts or off-grid setups.
-          </p>
-          <router-link to="/services"
-            ><button
-              class="bg-blue-300 rounded-sm py-1 mt-3 hover:bg-blue-900 hover:text-blue-300 transition duration-300 font-bold w-full"
-            >
-              Learn More...
-            </button></router-link
-          >
-        </div>
-      </div>
-      <!--Why Choose SunRevo Power-->
-      <div
-        id="wrapper"
-        class="flex flex-col items-center justify-center bg-white lg:w-3/5 w-[90%] mx-auto mt-7 text-blue-950 py-10 shadow shadow-blue-800"
-      >
-        <h1 class="font-semibold lg:text-3xl md:text-2xl text-xl">
-          Why Choose SUNREVO Power?
-        </h1>
-        <div id="sub-wrapper" class="grid lg:grid-cols-3 md:grid-cols-2 gap-5 py-4">
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Trusted Solar Experts
-            </h2>
-            <p>
-              We bring years of hands-on experience to every project, ensuring reliable
-              and professional solar solutions.
-            </p>
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Affordable, High-Quality Products
-            </h2>
-            <p>
-              Our systems are designed to give you the best performance at a price that
-              fits your budget.
-            </p>
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Professional Installation
-            </h2>
-            <p>
-              Our skilled technicians install every system with precision for maximum
-              efficiency and long-term durability.
-            </p>
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Proven Reliability
-            </h2>
-            <p>
-              With Over 100 successful solar projects delivered nation wide, our systems
-              are built to last and perform reliably in all conditions.
-            </p>
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Fast and Reliable Support
-            </h2>
-            <p>
-              We provide timely assistance, maintenance, and after-sale support to keep
-              your system running smoothly.
-            </p>
-          </div>
-          <div
-            data-aos="slide-right"
-            data-aos-duration="600"
-            class="border-2 border-blue-800 rounded-lg p-3"
-          >
-            <h2 class="lg:text-2xl text-blue-800 text-xl hover:text-blue-400">
-              Commitment to Sustainability
-            </h2>
-            <p>
-              Choosing us means choosing clean, renewable energy that protects the
-              environment and reduces electricity costs.
-            </p>
-          </div>
-        </div>
-      </div>
-      <!--Our Projects-->
-      <div class="flex flex-col justify-center items-center my-10 w-full">
-        <div class="bg-blue-950 lg:w-3/5 w-[90%]">
-          <h1 class="text-center text-orange-400 text-3xl p-3 font-serif">
-            Our Projects
-          </h1>
-        </div>
-        <!--The projects-->
-        <div
-          data-aos="slide-up"
-          data-aos-duration="600"
-          class="grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6 my-6"
-        >
-          <div
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/sunrevoproject1.webp"
-              class="rounded-t-2xl w-full"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              High-Performance SunRevo Battery
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/sunrevoproject22.webp"
-              class="rounded-t-2xl w-full"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              Reliable Home Power Backup
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col justify-between bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/waterheater.webp"
-              class="rounded-t-2xl w-full h-3/5"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              Installtion of Solar Water Heater
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/ourservices4.webp"
-              class="rounded-t-2xl w-full"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              Kilifi Microgrid
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/ourservices2.webp"
-              class="rounded-t-2xl w-full"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              Rural water pump
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-          <div
-            data-aos="slide-up"
-            data-aos-duration="600"
-            class="rounded-t-2xl lg:w-[360px] w-full flex flex-col bg-white shadow-lg items-center pb-4"
-          >
-            <img
-              alt="Solar battery installation"
-              width="360"
-              height="250"
-              loading="lazy"
-              src="/images/ourservices3.webp"
-              class="rounded-t-2xl w-full"
-            />
-            <p class="text-center font-semibold text-xl my-2 text-blue-900">
-              12kW Solar System Mombasa
-            </p>
-            <router-link to="/services" class="w-[90%]"
-              ><button
-                class="bg-blue-400 w-full py-1 rounded-sm font-bold text-blue-950 hover:bg-blue-950 hover:text-blue-400 transition duration-300 active:bg-blue-400"
-              >
-                View Project
-              </button></router-link
-            >
-          </div>
-        </div>
-      </div>
-      <Contact />
     </div>
   </section>
+
+  <!-- Solutions -->
+  <section class="section bg-sand-50" aria-labelledby="solutions-heading">
+    <div class="container-x">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Our solar solutions"
+          title="Systems built around how you live and work."
+          description="From a single rooftop installation to a larger commercial system, we scope every project around your energy use, site and budget."
+          align="center"
+          heading-id="solutions-heading"
+          max-width="max-w-3xl"
+        />
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ServiceCard
+          v-for="(service, index) in SERVICES"
+          :key="service.id"
+          v-reveal="index * 60"
+          :service="service"
+        />
+      </div>
+
+      <div
+        class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ink-200/70 pt-6 sm:flex-row sm:items-center"
+      >
+        <p class="text-sm text-ink-600">
+          Not sure which system fits your property?
+        </p>
+        <RouterLink to="/contact" class="link-arrow">
+          Talk to our team
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why SunRevo -->
+  <section
+    class="relative isolate overflow-hidden bg-ink-950"
+    aria-labelledby="why-heading"
+  >
+    <div
+      class="pointer-events-none absolute -right-40 top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-solar-500/10 blur-3xl"
+      aria-hidden="true"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 grain opacity-30"
+      aria-hidden="true"
+    />
+
+    <div class="container-x relative py-16 sm:py-20 lg:py-28">
+      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div v-reveal class="lg:sticky lg:top-28 lg:self-start">
+          <SectionHeading
+            eyebrow="Why SunRevo"
+            title="The right system, installed the right way."
+            description="We combine technical experience with a straightforward approach: understand the load, design for the site, and support the system after handover."
+            light
+            heading-id="why-heading"
+          />
+
+          <p class="mt-5 max-w-md border-l-2 border-solar-400 pl-4 text-sm italic leading-relaxed text-ink-300">
+            We would rather recommend the right system than the biggest one.
+          </p>
+
+          <RouterLink to="/about" class="btn btn-ghost-light mt-8">
+            More about our approach
+            <AppIcon name="arrow-right" :size="16" />
+          </RouterLink>
+        </div>
+
+        <ValueGrid :columns="2" light />
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section bg-white" aria-labelledby="process-heading">
+    <div class="container-x">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="How we work"
+          title="A clear process from first call to handover."
+          description="No guesswork and no surprises. Here is how a SunRevo project typically moves forward."
+          align="center"
+          heading-id="process-heading"
+        />
+      </div>
+
+      <div class="mt-12">
+        <ProcessSteps />
+      </div>
+
+      <div class="mt-12 text-center">
+        <RouterLink to="/inquire" class="btn btn-primary">
+          Start with a consultation
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section bg-sand-50" aria-labelledby="industries-heading">
+    <div class="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Industries we serve"
+          title="Solar for the way Kenya works."
+          description="Every property has a different load profile, roof or site. We adapt the system to the setting rather than forcing one template."
+          heading-id="industries-heading"
+        />
+
+        <RouterLink to="/contact" class="link-arrow mt-6">
+          Discuss your sector
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+
+      <ul class="grid gap-3 sm:grid-cols-2">
+        <li
+          v-for="(industry, index) in INDUSTRIES"
+          :key="industry.name"
+          v-reveal="index * 50"
+          class="flex gap-4 rounded-xl border border-ink-100 bg-white p-5 transition duration-300 hover:border-solar-300 hover:shadow-soft"
+        >
+          <span
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-solar-50 text-solar-700"
+            aria-hidden="true"
+          >
+            <AppIcon :name="industry.icon" :size="20" />
+          </span>
+          <span>
+            <span class="block text-sm font-bold text-ink-950">{{ industry.name }}</span>
+            <span class="mt-1 block text-sm leading-relaxed text-ink-600">
+              {{ industry.description }}
+            </span>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section bg-white" aria-labelledby="projects-heading">
+    <div class="container-x">
+      <div
+        v-reveal
+        class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
+      >
+        <SectionHeading
+          eyebrow="Selected work"
+          title="Solar systems in the field."
+          description="A selection of installations and equipment supplied by SunRevo."
+          heading-id="projects-heading"
+        />
+
+        <RouterLink to="/projects" class="btn btn-outline shrink-0">
+          View all projects
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ProjectCard
+          v-for="(project, index) in PROJECTS.slice(0, 3)"
+          :key="project.title"
+          v-reveal="index * 70"
+          :project="project"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability -->
+  <section class="section bg-sand-50" aria-labelledby="sustainability-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div v-reveal class="relative">
+        <div
+          class="absolute -inset-3 rounded-3xl border border-solar-200/70"
+          aria-hidden="true"
+        />
+        <div class="relative overflow-hidden rounded-2xl bg-ink-100">
+          <img
+            src="/images/opt/sustainability.webp"
+            alt="Solar panels covering the roof of a home under a blue sky"
+            width="1000"
+            height="750"
+            loading="lazy"
+            decoding="async"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+
+      <div v-reveal="80">
+        <SectionHeading
+          eyebrow="Our commitment to sustainability"
+          title="Cleaner energy. Lower operating costs."
+          description="Solar is not only an environmental decision. It is a practical way to reduce exposure to rising electricity costs and build more resilient operations."
+          heading-id="sustainability-heading"
+        />
+
+        <ul class="mt-7 grid gap-3 sm:grid-cols-3">
+          <li
+            v-for="benefit in sustainabilityBenefits"
+            :key="benefit.title"
+            class="rounded-xl border border-ink-100 bg-white p-4"
+          >
+            <AppIcon :name="benefit.icon" :size="20" class="text-solar-700" />
+            <p class="mt-3 text-sm font-bold text-ink-950">{{ benefit.title }}</p>
+            <p class="mt-1 text-xs leading-relaxed text-ink-600">
+              {{ benefit.description }}
+            </p>
+          </li>
+        </ul>
+
+        <RouterLink to="/inquire" class="btn btn-dark mt-7">
+          Plan your transition
+          <AppIcon name="arrow-right" :size="16" />
+        </RouterLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-white" aria-labelledby="faq-heading">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div v-reveal>
+        <SectionHeading
+          eyebrow="Frequently asked questions"
+          title="Straight answers before you commit."
+          description="A few questions we hear often. If yours is not here, ask us directly — we are happy to explain the options."
+          heading-id="faq-heading"
+        />
+
+        <div class="mt-8 rounded-xl border border-ink-100 bg-sand-50 p-5">
+          <p class="text-sm font-bold text-ink-950">Still have a question?</p>
+          <p class="mt-1 text-sm leading-relaxed text-ink-600">
+            Talk to a member of our team about your site or an existing system.
+          </p>
+          <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+            <RouterLink to="/contact" class="btn btn-dark">
+              Contact us
+            </RouterLink>
+            <a :href="whatsappLink" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <AppIcon name="whatsapp" :size="17" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div v-reveal="80">
+        <FaqList :items="FAQS.slice(0, 6)" />
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
 </template>
+
 <script setup>
-import Contact from "./Contact.vue";
+import { FAQS, INDUSTRIES, PROJECTS, SERVICES, SITE } from "../data/site";
+import { useSeo } from "../composables/useSeo";
 import Hero from "./Hero.vue";
+import SectionHeading from "./SectionHeading.vue";
+import ServiceCard from "./ServiceCard.vue";
+import ValueGrid from "./ValueGrid.vue";
+import ProcessSteps from "./ProcessSteps.vue";
+import ProjectCard from "./ProjectCard.vue";
+import FaqList from "./FaqList.vue";
+import ContactSection from "./ContactSection.vue";
+import AppIcon from "./AppIcon.vue";
+
+useSeo("/");
+
+const sustainabilityBenefits = [
+  {
+    title: "Lower energy costs",
+    description: "Generate part of your own electricity and reduce monthly bills.",
+    icon: "gauge",
+  },
+  {
+    title: "Cleaner operations",
+    description: "Cut reliance on grid and fossil-fuel power at your property.",
+    icon: "leaf",
+  },
+  {
+    title: "Long-term resilience",
+    description: "Keep critical loads running with battery-backed solar.",
+    icon: "shield",
+  },
+];
+
+const whatsappLink = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
+  "Hello SunRevo, I have a question about a solar project.",
+)}`;
 </script>

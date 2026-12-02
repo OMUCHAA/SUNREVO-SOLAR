@@ -1,61 +1,84 @@
 <template>
-  <section class="relative overflow-hidden">
-    <!-- HERO IMAGE -->
-    <img
-      :src="hero"
-      alt="Solar panels installation in Kenya"
-      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
-      :class="bgLoaded ? 'opacity-100' : 'opacity-0 scale-105'"
-      width="1920"
-      height="1080"
-      fetchpriority="high"
-      @load="bgLoaded = true"
+  <section
+    class="relative isolate overflow-hidden bg-ink-950"
+    aria-labelledby="hero-title"
+  >
+    <picture>
+      <source media="(max-width: 767px)" :srcset="heroMobile" />
+      <img
+        :src="hero1920"
+        :srcset="`${hero960} 960w, ${hero1440} 1440w, ${hero1920} 1920w`"
+        sizes="100vw"
+        alt="Ground-mounted solar panels at sunset"
+        width="1920"
+        height="1210"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+        class="absolute inset-0 h-full w-full object-cover object-center motion-safe:animate-slow-zoom"
+      />
+    </picture>
+
+    <div
+      class="absolute inset-0 hero-overlay-mobile md:hero-overlay"
+      aria-hidden="true"
     />
 
-    <!-- Overlay -->
-    <div class="absolute inset-0 bg-black/40"></div>
-
-    <!-- CONTENT -->
     <div
-      class="relative z-10 flex flex-col items-center justify-center min-h-[70vh] px-4 text-center"
+      class="container-x relative flex min-h-[38rem] flex-col justify-center py-16 sm:min-h-[calc(100svh-7rem)] sm:py-20 lg:min-h-[42rem] lg:py-28"
     >
-      <h1
-        class="text-orange-200 font-semibold text-4xl sm:text-5xl md:text-7xl font-serif transition-all duration-1000"
-        :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-      >
-        Advanced Solar Power Solutions
-      </h1>
+      <div class="max-w-3xl">
+        <p class="eyebrow eyebrow-light">
+          <span class="h-px w-8 bg-current opacity-60" aria-hidden="true" />
+          Solar energy solutions in Kenya
+        </p>
 
-      <p
-        class="font-mono text-white py-6 text-sm sm:text-xl md:text-2xl transition-all duration-1000 delay-200"
-        :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'"
-      >
-        SunRevo is the brand that brightens your world!
-      </p>
-
-      <router-link to="/services">
-        <button
-          data-aos="zoom-in"
-          data-aos-duration="2500"
-          class="text-white border-orange-100 border-[3px] font-semibold py-3 rounded px-4 hover:bg-orange-400 hover:text-black transition duration-300 transform hover:scale-105"
+        <h1
+          id="hero-title"
+          class="mt-5 font-display text-[clamp(2.75rem,6.5vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white"
         >
-          Explore Projects
-        </button>
-      </router-link>
+          Clean solar power, engineered for life in Kenya.
+        </h1>
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-ink-200 sm:text-lg">
+          SunRevo designs, installs and supports solar energy systems for homes,
+          businesses and industries — from rooftop solar and battery backup to
+          water heating and energy audits.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <RouterLink to="/inquire" class="btn btn-primary">
+            Request a solar quote
+            <AppIcon name="arrow-right" :size="16" />
+          </RouterLink>
+          <RouterLink to="/services" class="btn btn-ghost-light">
+            Explore our services
+            <AppIcon name="arrow-up-right" :size="16" />
+          </RouterLink>
+        </div>
+
+        <p class="mt-6 flex items-center gap-2 text-xs font-semibold text-ink-300">
+          <AppIcon name="check-circle" :size="16" class="text-solar-300" />
+          A {{ SITE.parent }} company · Mombasa-based, serving Kenya
+        </p>
+      </div>
+    </div>
+
+    <div class="relative border-t border-white/10 bg-ink-950/40 backdrop-blur-sm">
+      <div class="container-x py-4">
+        <TrustStrip light />
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
-import hero from "/images/hero2.webp"; // adjust if needed
+import { SITE } from "../data/site";
+import AppIcon from "./AppIcon.vue";
+import TrustStrip from "./TrustStrip.vue";
 
-const loaded = ref(false);
-const bgLoaded = ref(false);
-
-onMounted(() => {
-  setTimeout(() => {
-    loaded.value = true;
-  }, 200);
-});
+const hero960 = "/images/opt/hero-960.webp";
+const hero1440 = "/images/opt/hero-1440.webp";
+const hero1920 = "/images/opt/hero-1920.webp";
+const heroMobile = "/images/opt/hero-mobile.webp";
 </script>
