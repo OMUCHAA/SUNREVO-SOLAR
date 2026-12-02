@@ -116,12 +116,12 @@ await webp("hero1.jpg", "cta-solar.webp", 1600, 700, { quality: 72 });
 
 /* ------------------------------------------------------------------ logo */
 /**
- * Recover a transparent logo from the white-background source, then derive
- * a light version for the dark footer (navy lettering becomes white while the
- * amber sun mark is preserved).
+ * The PNG logo already has a transparent background. Derive a light version
+ * for the dark footer: blue lettering becomes white while the amber sun mark
+ * is preserved.
  */
 async function buildLogo() {
-  const { data, info } = await sharp(src("LogoSunrevo1.webp"))
+  const { data, info } = await sharp(src("LogoSunrevo.png"))
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
@@ -129,36 +129,13 @@ async function buildLogo() {
   const channels = info.channels;
   const pixelCount = info.width * info.height;
   const light = Buffer.from(data);
-  const clamp = (value) => Math.max(0, Math.min(255, Math.round(value)));
 
   for (let i = 0; i < pixelCount; i += 1) {
     const index = i * channels;
     const r = data[index];
-    const g = data[index + 1];
     const b = data[index + 2];
 
-    // White-background keying: any ink darkens at least one channel.
-    const alpha = 255 - Math.min(r, g, b);
-    if (alpha <= 6) {
-      data[index + 3] = 0;
-      light[index + 3] = 0;
-      continue;
-    }
-
-    const a = alpha / 255;
-    const fr = clamp((r - 255 * (1 - a)) / a);
-    const fg = clamp((g - 255 * (1 - a)) / a);
-    const fb = clamp((b - 255 * (1 - a)) / a);
-
-    data[index] = fr;
-    data[index + 1] = fg;
-    data[index + 2] = fb;
-    data[index + 3] = alpha;
-
-    light[index] = fr;
-    light[index + 1] = fg;
-    light[index + 2] = fb;
-    light[index + 3] = alpha;
+    if (data[index + 3] === 0) continue;
 
     // Navy/blue lettering -> white; amber sun (r > b) stays untouched.
     if (b >= r) {
@@ -173,14 +150,14 @@ async function buildLogo() {
 
   await sharp(data, { raw })
     .trim(trim)
-    .resize({ width: 640, withoutEnlargement: true })
-    .webp({ quality: 90, alphaQuality: 100, effort: 6 })
+    .resize({ width: 320, withoutEnlargement: true })
+    .webp({ quality: 88, alphaQuality: 100, effort: 6 })
     .toFile(opt("logo-sunrevo.webp"));
 
   await sharp(light, { raw })
     .trim(trim)
-    .resize({ width: 640, withoutEnlargement: true })
-    .webp({ quality: 90, alphaQuality: 100, effort: 6 })
+    .resize({ width: 320, withoutEnlargement: true })
+    .webp({ quality: 88, alphaQuality: 100, effort: 6 })
     .toFile(opt("logo-sunrevo-light.webp"));
 }
 

@@ -1,6 +1,6 @@
 <template>
   <!-- Utility bar -->
-  <div class="bg-ink-950 text-ink-200">
+  <aside class="bg-ink-950 text-ink-200" aria-label="Contact information">
     <div
       class="container-x flex min-h-[2.25rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1.5 text-[0.7rem] sm:text-xs"
     >
@@ -32,7 +32,7 @@
         </span>
       </div>
     </div>
-  </div>
+  </aside>
 
   <!-- Main navigation -->
   <header
@@ -50,7 +50,7 @@
             :src="asset(SITE.logo)"
             alt="SunRevo Power Systems"
             width="140"
-            height="56"
+            height="60"
             class="h-9 w-auto sm:h-10 lg:h-11"
           />
         </RouterLink>
@@ -130,10 +130,10 @@
               @click="closeMenu"
             >
               <img
-                :src="asset(SITE.logo)"
+                :src="asset(SITE.logoLight)"
                 alt="SunRevo Power Systems"
                 width="140"
-                height="56"
+                height="60"
                 class="h-9 w-auto"
               />
             </RouterLink>

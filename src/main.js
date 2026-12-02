@@ -8,4 +8,7 @@ const app = createApp(App);
 
 app.directive("reveal", reveal);
 app.use(router);
-app.mount("#app");
+
+// Wait for the initial route component so the first paint includes the full
+// page. This avoids a large layout shift when the async view resolves.
+router.isReady().finally(() => app.mount("#app"));

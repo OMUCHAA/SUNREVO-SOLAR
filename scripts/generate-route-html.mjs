@@ -21,6 +21,54 @@ const template = fs.readFileSync(indexPath, "utf8");
 const START = "<!-- SEO_META_START -->";
 const END = "<!-- SEO_META_END -->";
 
+// Recover the Vite base (for example "/" or "/SUNREVO-SOLAR/") from the
+// emitted asset URLs so preload hints also work on repository deployments.
+const baseMatch = template.match(/(?:src|href)="([^"]*?\/)assets\//);
+const assetBase = baseMatch ? baseMatch[1] : "/";
+
+const pageHeroes = {
+  "/about": "page-about.webp",
+  "/services": "page-services.webp",
+  "/projects": "page-projects.webp",
+  "/contact": "page-contact.webp",
+  "/inquire": "page-inquire.webp",
+};
+
+const routeComponents = {
+  "/": "src/components/Home.vue",
+  "/about": "src/components/AboutUs.vue",
+  "/services": "src/components/Services.vue",
+  "/projects": "src/components/Projects.vue",
+  "/contact": "src/components/Contact.vue",
+  "/inquire": "src/components/Inquire.vue",
+  "/privacy": "src/components/Privacy.vue",
+};
+
+const manifestPath = path.join(dist, ".vite", "manifest.json");
+const manifest = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, "utf8"))
+  : {};
+
+function modulePreloads(routePath) {
+  const files = new Set();
+
+  function add(key) {
+    const entry = manifest[key];
+    if (!entry || !entry.file || entry.isEntry || files.has(entry.file)) return;
+    files.add(entry.file);
+    for (const imported of entry.imports || []) add(imported);
+  }
+
+  add(routeComponents[routePath]);
+
+  return [...files]
+    .map(
+      (file) =>
+        `<link rel="modulepreload" crossorigin href="${assetBase}${file}" />`,
+    )
+    .join("\n    ");
+}
+
 if (!template.includes(START) || !template.includes(END)) {
   console.error("SEO markers missing from dist/index.html.");
   process.exit(1);
@@ -48,12 +96,22 @@ function metaBlock(routePath) {
   const description = escapeHtml(meta.description);
   const imageAlt = escapeHtml(`${SITE.name} — ${meta.label}`);
 
+  const preload =
+    routePath === "/"
+      ? `<link rel="preload" as="image" type="image/avif" href="${assetBase}images/opt/hero-mobile.avif" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="${assetBase}images/opt/hero-960.avif 960w, ${assetBase}images/opt/hero-1440.avif 1440w, ${assetBase}images/opt/hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />`
+      : pageHeroes[routePath]
+        ? `<link rel="preload" as="image" type="image/webp" href="${assetBase}images/opt/${pageHeroes[routePath]}" fetchpriority="high" />`
+        : "";
+
   return `${START}
     <title>${title}</title>
     <meta name="description" content="${description}" />
     <meta name="robots" content="${robots}" />
     <meta name="author" content="${escapeHtml(SITE.legalName)}" />
     <link rel="canonical" href="${canonical}" />
+    ${preload}
+    ${modulePreloads(routePath)}
     <meta property="og:site_name" content="${escapeHtml(SITE.name)}" />
     <meta property="og:locale" content="en_KE" />
     <meta property="og:type" content="${meta.type || "website"}" />

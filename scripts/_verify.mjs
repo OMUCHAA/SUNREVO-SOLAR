@@ -38,6 +38,7 @@ for (const viewport of viewports) {
   const context = await browser.newContext({
     viewport: { width: viewport.width, height: viewport.height },
     deviceScaleFactor: 1,
+    reducedMotion: "reduce",
   });
   const page = await context.newPage();
 
@@ -58,7 +59,33 @@ for (const viewport of viewports) {
     const response = await page.goto(`${BASE}${route}`, {
       waitUntil: "networkidle",
     });
-    await page.waitForTimeout(300);
+
+    // Trigger lazy images across the full page.
+    await page.evaluate(async () => {
+      document.documentElement.style.scrollBehavior = "auto";
+      const step = Math.round(window.innerHeight * 0.75);
+      for (let y = 0; y < document.body.scrollHeight; y += step) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((resolve) => setTimeout(resolve, 60));
+      }
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+      await new Promise((resolve) => setTimeout(resolve, 200));
+
+      for (const img of document.images) img.loading = "eager";
+      await Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener("load", resolve, { once: true });
+                img.addEventListener("error", resolve, { once: true });
+              }),
+        ),
+      );
+
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
+    await page.waitForTimeout(500);
 
     const data = await page.evaluate(() => {
       const meta = (selector) =>

@@ -13,7 +13,7 @@
             :src="asset(SITE.logoLight)"
             alt="SunRevo Power Systems"
             width="160"
-            height="64"
+            height="69"
             loading="lazy"
             class="h-11 w-auto"
           />
