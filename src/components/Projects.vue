@@ -4,7 +4,7 @@
     title="Solar projects across Kenya."
     description="A selection of installations and equipment supplied by SunRevo — from battery storage and rooftop solar to solar water heating and ground-mounted arrays."
     image="/images/opt/page-projects.webp"
-    image-alt="Rooftop solar panels installed on a home"
+    image-alt="Ground-mounted solar panels installed on a lawn"
     :breadcrumbs="ROUTES['/projects'].breadcrumb"
   />
 
@@ -15,6 +15,8 @@
         <div class="overflow-hidden rounded-2xl bg-ink-100">
           <img
             :src="PROJECTS[0].image"
+            :srcset="`${asset(PROJECTS[0].imageSmall)} 400w, ${asset(PROJECTS[0].image)} 800w`"
+            sizes="(min-width: 1024px) 45vw, 90vw"
             :alt="PROJECTS[0].alt"
             width="800"
             height="600"
@@ -150,7 +152,7 @@
 </template>
 
 <script setup>
-import { PROJECTS, ROUTES } from "../data/site";
+import { asset, PROJECTS, ROUTES } from "../data/site";
 import { useSeo } from "../composables/useSeo";
 import PageHero from "./PageHero.vue";
 import SectionHeading from "./SectionHeading.vue";

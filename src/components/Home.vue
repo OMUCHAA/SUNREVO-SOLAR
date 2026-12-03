@@ -48,6 +48,8 @@
         <div class="overflow-hidden rounded-2xl bg-ink-100">
           <img
             :src="asset('/images/opt/about-story.webp')"
+            :srcset="`${asset('/images/opt/about-story-500.webp')} 500w, ${asset('/images/opt/about-story.webp')} 1000w`"
+            sizes="(min-width: 1024px) 45vw, 90vw"
             alt="Solar panels installed on a pitched roof"
             width="1000"
             height="750"
@@ -268,7 +270,9 @@
         <div class="relative overflow-hidden rounded-2xl bg-ink-100">
           <img
             :src="asset('/images/opt/sustainability.webp')"
-            alt="Solar panels covering the roof of a home under a blue sky"
+            :srcset="`${asset('/images/opt/sustainability-500.webp')} 500w, ${asset('/images/opt/sustainability.webp')} 1000w`"
+            sizes="(min-width: 1024px) 45vw, 90vw"
+            alt="Ground-mounted solar panels on a grassy site"
             width="1000"
             height="750"
             loading="lazy"

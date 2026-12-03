@@ -48,9 +48,11 @@
         >
           <img
             :src="asset(SITE.logo)"
+            :srcset="`${asset(SITE.logoSmall)} 160w, ${asset(SITE.logo)} 320w`"
+            sizes="(min-width: 1024px) 100px, 82px"
             alt="SunRevo Power Systems"
-            width="140"
-            height="60"
+            width="320"
+            height="141"
             class="h-9 w-auto sm:h-10 lg:h-11"
           />
         </RouterLink>
@@ -131,9 +133,11 @@
             >
               <img
                 :src="asset(SITE.logoLight)"
+                :srcset="`${asset(SITE.logoLightSmall)} 160w, ${asset(SITE.logoLight)} 320w`"
+                sizes="90px"
                 alt="SunRevo Power Systems"
-                width="140"
-                height="60"
+                width="320"
+                height="141"
                 class="h-9 w-auto"
               />
             </RouterLink>

@@ -4,7 +4,7 @@
     title="Engineering a brighter, cleaner Kenya."
     description="We are a Mombasa-based solar company helping homes, businesses and institutions take control of their energy with practical, well-designed solar systems."
     image="/images/opt/page-about.webp"
-    image-alt="Solar panels installed on a metal roof"
+    image-alt="Solar panels installed across the roof of a home"
     :breadcrumbs="ROUTES['/about'].breadcrumb"
   />
 
@@ -15,6 +15,8 @@
         <div class="overflow-hidden rounded-2xl bg-ink-100">
           <img
             :src="asset('/images/opt/about-story.webp')"
+            :srcset="`${asset('/images/opt/about-story-500.webp')} 500w, ${asset('/images/opt/about-story.webp')} 1000w`"
+            sizes="(min-width: 1024px) 45vw, 90vw"
             alt="Rooftop solar array installed on a home"
             width="1000"
             height="750"

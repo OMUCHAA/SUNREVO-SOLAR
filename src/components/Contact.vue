@@ -4,7 +4,7 @@
     title="Let's plan your solar project."
     description="Call, email or send a WhatsApp message. If you already have a few details, the quote form below is the fastest way to start."
     image="/images/opt/page-contact.webp"
-    image-alt="Solar panels on a home with a green landscape in the background"
+    image-alt="Solar panels installed on a tiled roof against a blue sky"
     :breadcrumbs="ROUTES['/contact'].breadcrumb"
   />
 

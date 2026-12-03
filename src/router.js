@@ -1,4 +1,8 @@
-import { createRouter, createWebHistory } from "vue-router";
+import {
+  createRouter,
+  createWebHistory,
+  START_LOCATION,
+} from "vue-router";
 
 const Home = () => import("./components/Home.vue");
 const AboutUs = () => import("./components/AboutUs.vue");
@@ -65,6 +69,10 @@ const router = createRouter({
         behavior: "smooth",
       };
     }
+
+    // The browser is already at the correct position on the first load.
+    // Scrolling here forces an unnecessary synchronous layout.
+    if (from === START_LOCATION) return false;
 
     return { top: 0 };
   },

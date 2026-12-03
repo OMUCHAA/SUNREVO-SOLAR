@@ -3,16 +3,25 @@
     class="relative isolate overflow-hidden bg-ink-950"
     :aria-labelledby="headingId"
   >
-    <img
-      :src="imageSrc"
-      :alt="imageAlt"
-      width="1280"
-      height="560"
-      class="absolute inset-0 h-full w-full object-cover object-center"
-      :loading="priority ? 'eager' : 'lazy'"
-      :fetchpriority="priority ? 'high' : undefined"
-      decoding="async"
-    />
+    <picture>
+      <source
+        type="image/avif"
+        media="(max-width: 767px)"
+        :srcset="mobileAvif"
+      />
+      <source media="(max-width: 767px)" :srcset="mobileSrc" />
+      <source type="image/avif" :srcset="desktopAvif" />
+      <img
+        :src="imageSrc"
+        :alt="imageAlt"
+        width="1280"
+        height="560"
+        class="absolute inset-0 h-full w-full object-cover object-center"
+        :loading="priority ? 'eager' : 'lazy'"
+        :fetchpriority="priority ? 'high' : undefined"
+        decoding="async"
+      />
+    </picture>
     <div
       class="absolute inset-0 bg-gradient-to-r from-ink-950/95 via-ink-950/80 to-ink-950/35"
       aria-hidden="true"
@@ -95,4 +104,13 @@ const props = defineProps({
 });
 
 const imageSrc = computed(() => asset(props.image));
+const mobileSrc = computed(() =>
+  asset(props.image.replace(/\.webp$/, "-mobile.webp")),
+);
+const mobileAvif = computed(() =>
+  asset(props.image.replace(/\.webp$/, "-mobile.avif")),
+);
+const desktopAvif = computed(() =>
+  asset(props.image.replace(/\.webp$/, ".avif")),
+);
 </script>

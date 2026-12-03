@@ -101,7 +101,11 @@ function metaBlock(routePath) {
       ? `<link rel="preload" as="image" type="image/avif" href="${assetBase}images/opt/hero-mobile.avif" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="image" type="image/avif" imagesrcset="${assetBase}images/opt/hero-960.avif 960w, ${assetBase}images/opt/hero-1440.avif 1440w, ${assetBase}images/opt/hero-1920.avif 1920w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />`
       : pageHeroes[routePath]
-        ? `<link rel="preload" as="image" type="image/webp" href="${assetBase}images/opt/${pageHeroes[routePath]}" fetchpriority="high" />`
+        ? (() => {
+            const base = pageHeroes[routePath].replace(/\.webp$/, "");
+            return `<link rel="preload" as="image" type="image/avif" href="${assetBase}images/opt/${base}-mobile.avif" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" href="${assetBase}images/opt/${base}.avif" media="(min-width: 768px)" fetchpriority="high" />`;
+          })()
         : "";
 
   return `${START}
@@ -136,7 +140,6 @@ function notFoundBlock() {
     <title>Page Not Found | SunRevo Solar</title>
     <meta name="description" content="The page you are looking for could not be found. Return to SunRevo Solar or contact our team for help." />
     <meta name="robots" content="noindex, follow" />
-    <script type="application/ld+json" id="route-jsonld">{}</script>
     ${END}`;
 }
 
@@ -203,7 +206,25 @@ Sitemap: ${SITE.url}/sitemap.xml
 /* Prevent Jekyll processing on GitHub Pages */
 fs.writeFileSync(path.join(dist, ".nojekyll"), "", "utf8");
 
+/* Drop the original photography copied from public/; only the optimized
+   derivatives are referenced by the site. */
+const imagesDir = path.join(dist, "images");
+let removedImages = 0;
+let removedBytes = 0;
+
+for (const entry of fs.readdirSync(imagesDir, { withFileTypes: true })) {
+  if (!entry.isFile()) continue;
+
+  const file = path.join(imagesDir, entry.name);
+  removedBytes += fs.statSync(file).size;
+  fs.rmSync(file, { force: true });
+  removedImages += 1;
+}
+
 const routeCount = Object.keys(ROUTES).length;
 console.log(
   `Generated static HTML for ${routeCount} routes + 404, sitemap.xml and robots.txt.`,
+);
+console.log(
+  `Removed ${removedImages} unused source images (${(removedBytes / 1024 / 1024).toFixed(2)} MB) from dist.`,
 );

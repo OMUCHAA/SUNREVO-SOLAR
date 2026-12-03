@@ -11,9 +11,11 @@
         >
           <img
             :src="asset(SITE.logoLight)"
+            :srcset="`${asset(SITE.logoLightSmall)} 160w, ${asset(SITE.logoLight)} 320w`"
+            sizes="110px"
             alt="SunRevo Power Systems"
-            width="160"
-            height="69"
+            width="320"
+            height="141"
             loading="lazy"
             class="h-11 w-auto"
           />
@@ -126,7 +128,7 @@
 
     <div class="border-t border-white/10">
       <div
-        class="container-x flex flex-col gap-3 py-5 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between"
+        class="container-x flex flex-col gap-3 pt-5 pb-24 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between"
       >
         <p>
           © {{ currentYear }} {{ SITE.legalName }}. All rights reserved.

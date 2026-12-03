@@ -5,6 +5,8 @@
   >
     <img
       :src="asset(image)"
+      :srcset="`${asset(imageSmall)} 800w, ${asset(image)} 1600w`"
+      sizes="100vw"
       alt=""
       width="1600"
       height="700"
@@ -102,10 +104,11 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
 import { asset, SITE } from "../data/site";
 import AppIcon from "./AppIcon.vue";
 
-defineProps({
+const props = defineProps({
   eyebrow: { type: String, default: "Start your solar journey" },
   title: {
     type: String,
@@ -121,6 +124,8 @@ defineProps({
   primaryTo: { type: String, default: "/inquire" },
   headingId: { type: String, default: "cta-heading" },
 });
+
+const imageSmall = computed(() => props.image.replace(/\.webp$/, "-800.webp"));
 
 const whatsappLink = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(
   "Hello SunRevo, I would like to discuss a solar project.",

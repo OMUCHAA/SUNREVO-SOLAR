@@ -5,6 +5,8 @@
     <div class="relative aspect-[8/5] overflow-hidden bg-ink-100">
       <img
         :src="asset(service.image)"
+        :srcset="`${asset(service.imageSmall)} 400w, ${asset(service.image)} 800w`"
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
         :alt="service.alt"
         width="800"
         height="500"

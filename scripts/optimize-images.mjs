@@ -76,7 +76,13 @@ const pages = [
 ];
 
 for (const [out, source] of pages) {
+  const base = out.replace(/\.webp$/, "");
+
+  // Desktop banner and a portrait crop that keeps file weight down on phones.
   await webp(source, out, 1280, 560, { quality: 70 });
+  await avif(source, `${base}.avif`, 1280, 560, { quality: 46 });
+  await webp(source, `${base}-mobile.webp`, 720, 900, { quality: 74 });
+  await avif(source, `${base}-mobile.avif`, 720, 900, { quality: 45 });
 }
 
 /* -------------------------------------------------------------- services */
@@ -91,6 +97,9 @@ const services = [
 
 for (const [out, source] of services) {
   await webp(source, out, 800, 500, { quality: 76 });
+  await webp(source, out.replace(/\.webp$/, "-400.webp"), 400, 250, {
+    quality: 78,
+  });
 }
 
 /* -------------------------------------------------------------- projects */
@@ -105,14 +114,24 @@ const projects = [
 
 for (const [out, source] of projects) {
   await webp(source, out, 800, 600, { quality: 72 });
+  await webp(source, out.replace(/\.webp$/, "-400.webp"), 400, 300, {
+    quality: 74,
+  });
 }
 
 /* ----------------------------------------------------------- editorial */
 await webp("home1.webp", "about-story.webp", 1000, 750, { quality: 74 });
+await webp("home1.webp", "about-story-500.webp", 500, 375, { quality: 76 });
+
 await webp("ourservices44.webp", "sustainability.webp", 1000, 750, {
   quality: 74,
 });
+await webp("ourservices44.webp", "sustainability-500.webp", 500, 375, {
+  quality: 76,
+});
+
 await webp("hero1.jpg", "cta-solar.webp", 1600, 700, { quality: 72 });
+await webp("hero1.jpg", "cta-solar-800.webp", 800, 350, { quality: 74 });
 
 /* ------------------------------------------------------------------ logo */
 /**
@@ -148,17 +167,19 @@ async function buildLogo() {
   const raw = { width: info.width, height: info.height, channels };
   const trim = { background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 12 };
 
-  await sharp(data, { raw })
-    .trim(trim)
-    .resize({ width: 320, withoutEnlargement: true })
-    .webp({ quality: 88, alphaQuality: 100, effort: 6 })
-    .toFile(opt("logo-sunrevo.webp"));
+  async function writeLogo(buffer, name) {
+    for (const width of [320, 160]) {
+      const suffix = width === 320 ? "" : `-${width}`;
+      await sharp(buffer, { raw })
+        .trim(trim)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 88, alphaQuality: 100, effort: 6 })
+        .toFile(opt(`logo-sunrevo${name}${suffix}.webp`));
+    }
+  }
 
-  await sharp(light, { raw })
-    .trim(trim)
-    .resize({ width: 320, withoutEnlargement: true })
-    .webp({ quality: 88, alphaQuality: 100, effort: 6 })
-    .toFile(opt("logo-sunrevo-light.webp"));
+  await writeLogo(data, "");
+  await writeLogo(light, "-light");
 }
 
 await buildLogo();

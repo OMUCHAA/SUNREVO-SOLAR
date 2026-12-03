@@ -4,7 +4,7 @@
     title="Tell us about your solar project."
     description="Share a few details about your property and energy needs. We will review your enquiry and get back to you within 24 hours."
     image="/images/opt/page-inquire.webp"
-    image-alt="Ground-mounted solar panels"
+    image-alt="SunRevo inverters and battery storage installed in a utility room"
     :breadcrumbs="ROUTES['/inquire'].breadcrumb"
   />
 

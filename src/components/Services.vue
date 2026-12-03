@@ -4,7 +4,7 @@
     title="Solar services for homes, businesses and industry."
     description="From the first site survey to installation, maintenance and equipment supply, SunRevo supports the full life of your solar system."
     image="/images/opt/page-services.webp"
-    image-alt="Solar panels installed in a field"
+    image-alt="Solar panels installed on a tiled rooftop"
     :breadcrumbs="ROUTES['/services'].breadcrumb"
   />
 
@@ -12,8 +12,8 @@
   <div class="border-b border-ink-100 bg-white">
     <div class="container-x py-5">
       <nav aria-label="Solar services">
-        <ul class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          <li v-for="service in SERVICES" :key="service.id" class="shrink-0">
+        <ul class="flex flex-wrap gap-2">
+          <li v-for="service in SERVICES" :key="service.id">
             <RouterLink
               :to="{ path: '/services', hash: `#${service.id}` }"
               class="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-ink-200 px-4 py-2 text-sm font-semibold text-ink-700 transition hover:border-solar-400 hover:bg-solar-50 hover:text-ink-950"
@@ -45,6 +45,8 @@
           <div class="overflow-hidden rounded-2xl bg-ink-100">
             <img
               :src="service.image"
+              :srcset="`${asset(service.imageSmall)} 400w, ${asset(service.image)} 800w`"
+              sizes="(min-width: 1024px) 45vw, 90vw"
               :alt="service.alt"
               width="800"
               height="600"
@@ -158,7 +160,7 @@
 </template>
 
 <script setup>
-import { FAQS, ROUTES, SERVICES } from "../data/site";
+import { asset, FAQS, ROUTES, SERVICES } from "../data/site";
 import { useSeo } from "../composables/useSeo";
 import PageHero from "./PageHero.vue";
 import SectionHeading from "./SectionHeading.vue";

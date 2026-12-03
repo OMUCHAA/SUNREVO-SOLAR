@@ -42,7 +42,8 @@ function onScroll() {
 }
 
 onMounted(() => {
-  onScroll();
+  // Do not read layout during mount; the button starts hidden and appears on
+  // the first scroll, which avoids a forced reflow in the initial render.
   window.addEventListener("scroll", onScroll, { passive: true });
 });
 

@@ -34,7 +34,20 @@ export function useNoindex(title = "Page Not Found | SunRevo Solar") {
   watchEffect(() => {
     document.title = title;
     upsertMeta("name", "robots", "noindex, follow");
+    upsertMeta(
+      "name",
+      "description",
+      "The page you are looking for could not be found. Return to SunRevo Solar or contact our team for help.",
+    );
+
     document.head.querySelector('link[rel="canonical"]')?.remove();
+    document.getElementById("route-jsonld")?.remove();
+
+    // Remove social metadata inherited from the previous route so a 404 is
+    // never previewed as the home page.
+    document.head
+      .querySelectorAll('meta[property^="og:"], meta[name^="twitter:"]')
+      .forEach((element) => element.remove());
   });
 }
 

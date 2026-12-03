@@ -92,7 +92,9 @@ const breadcrumb = (path) => {
 const faqSchema = {
   "@type": "FAQPage",
   "@id": `${SITE.url}/#faq`,
-  mainEntity: FAQS.map((faq) => ({
+  // The home page renders the first six FAQs; the schema must match what is
+  // actually visible on the page.
+  mainEntity: FAQS.slice(0, 6).map((faq) => ({
     "@type": "Question",
     name: faq.question,
     acceptedAnswer: {

@@ -4,6 +4,8 @@
   >
     <img
       :src="asset(project.image)"
+      :srcset="`${asset(project.imageSmall)} 400w, ${asset(project.image)} 800w`"
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
       :alt="project.alt"
       width="800"
       height="600"

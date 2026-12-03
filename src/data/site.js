@@ -19,7 +19,9 @@ export const SITE = {
   description:
     "SunRevo Power Systems designs, installs and supports solar energy systems for homes, businesses and industries across Kenya.",
   logo: "/images/opt/logo-sunrevo.webp",
+  logoSmall: "/images/opt/logo-sunrevo-160.webp",
   logoLight: "/images/opt/logo-sunrevo-light.webp",
+  logoLightSmall: "/images/opt/logo-sunrevo-light-160.webp",
   logoSquare: "/images/opt/logo-square.png",
   ogImage: "/images/og/og-home.jpg",
 };
@@ -46,6 +48,7 @@ export const SERVICES = [
     shortTitle: "Installation",
     icon: "panel",
     image: "/images/opt/service-installation.webp",
+    imageSmall: "/images/opt/service-installation-400.webp",
     alt: "Technician fixing a solar panel mounting frame",
     description:
       "Complete installation of solar panels, inverters, batteries, charge controllers and other system components for homes, businesses and industries.",
@@ -61,6 +64,7 @@ export const SERVICES = [
     shortTitle: "Design",
     icon: "compass",
     image: "/images/opt/service-design.webp",
+    imageSmall: "/images/opt/service-design-400.webp",
     alt: "Solar panels on the roof of a home",
     description:
       "Assessing your energy needs and designing a custom solar solution, including site surveys, load assessment and professional recommendations.",
@@ -76,6 +80,7 @@ export const SERVICES = [
     shortTitle: "Maintenance",
     icon: "wrench",
     image: "/images/opt/service-maintenance.webp",
+    imageSmall: "/images/opt/service-maintenance-400.webp",
     alt: "Technician inspecting and servicing a solar panel",
     description:
       "Routine system checkups, cleaning, troubleshooting and repair of faulty panels, inverters, batteries and wiring to keep your system performing.",
@@ -91,6 +96,7 @@ export const SERVICES = [
     shortTitle: "Energy audits",
     icon: "gauge",
     image: "/images/opt/service-audit.webp",
+    imageSmall: "/images/opt/service-audit-400.webp",
     alt: "Close-up of light bulbs representing energy use",
     description:
       "Evaluating how your property uses energy and identifying practical ways to reduce electricity costs through solar integration and efficiency measures.",
@@ -106,6 +112,7 @@ export const SERVICES = [
     shortTitle: "Equipment",
     icon: "battery",
     image: "/images/opt/service-equipment.webp",
+    imageSmall: "/images/opt/service-equipment-400.webp",
     alt: "SunRevo solar water heater tank ready for installation",
     description:
       "Supplying solar panels, batteries, inverters, solar lights, charge controllers, water pumps and accessories for new and existing systems.",
@@ -121,6 +128,7 @@ export const SERVICES = [
     shortTitle: "Backup",
     icon: "shield",
     image: "/images/opt/service-backup.webp",
+    imageSmall: "/images/opt/service-backup-400.webp",
     alt: "SunRevo inverters and battery storage installed in a utility room",
     description:
       "Installing backup power, hybrid systems and solar battery storage for reliable power during outages or in off-grid locations.",
@@ -137,36 +145,42 @@ export const PROJECTS = [
     title: "High-performance SunRevo battery",
     category: "Energy storage",
     image: "/images/opt/project-battery.webp",
-    alt: "SunRevo lithium battery installed in a rack",
+    imageSmall: "/images/opt/project-battery-400.webp",
+    alt: "SunRevo 51.2V lithium battery module installed indoors with connected cables",
   },
   {
     title: "Reliable home power backup",
     category: "Residential",
     image: "/images/opt/project-backup.webp",
+    imageSmall: "/images/opt/project-backup-400.webp",
     alt: "SunRevo inverters and battery bank installed in a utility room",
   },
   {
     title: "Solar water heater installation",
     category: "Solar thermal",
     image: "/images/opt/project-water-heater.webp",
+    imageSmall: "/images/opt/project-water-heater-400.webp",
     alt: "SunRevo solar water heater tank",
   },
   {
     title: "Kilifi microgrid",
     category: "Community",
     image: "/images/opt/project-microgrid.webp",
+    imageSmall: "/images/opt/project-microgrid-400.webp",
     alt: "Ground-mounted solar array supporting a microgrid",
   },
   {
     title: "Rooftop solar installation",
     category: "Commercial",
     image: "/images/opt/project-rooftop.webp",
+    imageSmall: "/images/opt/project-rooftop-400.webp",
     alt: "Solar panels installed on a pitched metal roof",
   },
   {
     title: "Ground-mounted solar array",
     category: "Commercial",
     image: "/images/opt/project-ground-mount.webp",
+    imageSmall: "/images/opt/project-ground-mount-400.webp",
     alt: "Ground-mounted solar panels installed on a lawn",
   },
 ];
